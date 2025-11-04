@@ -10,7 +10,7 @@ from ..models import Post
 from ..permissions import IsAuthorOrReadOnly
 
 class PostAPI(APIView):
-    permission_classes = [IsAdmin]
+    permission_classes = [IsAuthenticated]
     @swagger_auto_schema(request_body=PostSerializer)
     def post(self,request):
         user = request.user
